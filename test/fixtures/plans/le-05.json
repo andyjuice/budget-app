@@ -1,0 +1,14 @@
+{
+  "id": "LE-05",
+  "description": "Promotion / raise — post-tax categories rescale when take-home changes",
+  "income_snapshot": {
+    "annual_pretax_wages_cents": 15000000,
+    "state_code": "CA",
+    "filing_status": "married_joint",
+    "monthly_payroll_deductions_cents": 100000,
+    "override_monthly_takehome_cents": null
+  },
+  "expected": {
+    "note": "Golden values computed by estimateMonthlyPostTaxCents — update if tax tables change"
+  }
+}

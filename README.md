@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Household Budget App
 
-## Getting Started
+Periodic household budgeting (Next.js + Supabase): zero-based style planning, goals, income snapshots, and optional **preservation mode** when income drops — **not** a live bank or net-worth tracker.
 
-First, run the development server:
+## Prerequisites
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Node.js 20+** recommended (Supabase client targets Node 20+).
+- A **Supabase** project (free tier is fine).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Clone and install:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   npm install
+   ```
 
-## Learn More
+2. Copy environment variables:
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   cp .env.example .env.local
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` from Supabase **Settings → API**.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. Apply database migrations in the Supabase SQL editor (or CLI):
 
-## Deploy on Vercel
+   - Run the SQL in `supabase/migrations/20260418120000_init.sql` against your project.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. **Auth URL**: In Supabase **Authentication → URL configuration**, add:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   - Site URL: `http://localhost:3000` (and your production URL later)
+   - Redirect URLs: `http://localhost:3000/auth/callback`
+
+5. Dev server:
+
+   ```bash
+   npm run dev
+   ```
+
+## Scripts
+
+| Command | Description |
+|--------|-------------|
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm run start` | Run production build |
+| `npm run test` | Vitest (`src/lib/budget-math`) |
+| `npm run lint` | ESLint |
+
+## Deploy (Vercel + Supabase)
+
+1. Push the repo to GitHub/GitLab and import the project in **Vercel**.
+2. Add the same env vars as `.env.example` in Vercel project settings (`NEXT_PUBLIC_*`).
+3. Set `NEXT_PUBLIC_SITE_URL` to your production URL (used for invite links).
+4. Run/confirm migrations on the production Supabase instance.
+5. Optional: add **Resend** (or similar) + `RESEND_API_KEY` when you implement emailed invites; **copy invite link** works without it.
+
+## Backup / export
+
+- **Supabase**: use project backups / `pg_dump` via Supabase dashboard or CLI.
+- Future: CSV export of plan versions can be added as a Server Action.
+
+## Docs
+
+- [AGENTS.md](./AGENTS.md) — conventions for contributors and AI agents.
+- [specs/budgeting-app-v1.md](./specs/budgeting-app-v1.md) — product spec.
+- [architecture/budgeting-app-v1.md](./architecture/budgeting-app-v1.md) — system overview.
